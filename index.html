@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b14">
+<title>Abdelrahman & Noha | Engagement</title>
+
+<style>
+:root{
+  --bg:#040912;
+  --panel:#071321;
+  --gold:#e7c16d;
+  --gold2:#b98532;
+  --cream:#f7ecd7;
+  --muted:#b9aa91;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 50% 8%,#16304a 0,transparent 30%),
+    radial-gradient(circle at 10% 80%,#0b1929 0,transparent 28%),
+    #040912;
+  color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 45%,transparent 35%,#0008 100%);
+}
+.page{width:min(760px,100%);margin:auto;padding:14px}
+.card{
+  overflow:hidden;
+  border:1px solid #b4863a;
+  border-radius:28px;
+  background:linear-gradient(#071321,#050c15);
+  box-shadow:0 25px 100px #000c;
+}
+.hero{
+  position:relative;
+  min-height:540px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:70px 20px;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 30%,#173551 0,#071321 48%,#030811 100%);
+}
+.ring{
+  position:absolute;
+  left:50%;top:46%;
+  width:620px;height:620px;
+  transform:translate(-50%,-50%);
+  border:1px solid #d0a34d55;
+  border-radius:50%;
+}
+.ring:before,.ring:after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  border:1px solid #d0a34d55;
+  border-radius:50%;
+}
+.ring:before{width:440px;height:440px}
+.ring:after{width:280px;height:280px}
+.hero-content{position:relative;z-index:2}
+.kicker{
+  color:#d1a75b;
+  font:11px Arial,sans-serif;
+  letter-spacing:.42em;
+  margin-bottom:22px;
+}
+h1{
+  margin:0;
+  color:#f1d38d;
+  font-size:clamp(43px,12vw,82px);
+  line-height:.95;
+  letter-spacing:.07em;
+}
+.names{
+  margin-top:25px;
+  font-size:clamp(20px,5vw,34px);
+  letter-spacing:.16em;
+}
+.amp{color:#ca9948}
+.heart{
+  margin:35px auto 0;
+  color:#e7c16d;
+  font-size:72px;
+  line-height:1;
+}
+.content{text-align:center;padding:35px 22px 45px}
+.message{
+  max-width:630px;
+  margin:0 auto 32px;
+  font-size:clamp(20px,5vw,29px);
+  line-height:1.6;
+  font-style:italic;
+}
+.divider{
+  display:flex;align-items:center;gap:16px;
+  max-width:620px;margin:28px auto 34px;
+  color:#d3a24d;
+}
+.divider:before,.divider:after{
+  content:"";height:1px;flex:1;
+  background:linear-gradient(90deg,transparent,#b88736,transparent);
+}
+.section-title{
+  color:#cda65b;
+  font:13px Arial,sans-serif;
+  letter-spacing:.34em;
+  margin:0 0 20px;
+}
+.countdown{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  padding:12px;
+  border:1px solid #a67935;
+  border-radius:24px;
+  background:linear-gradient(145deg,#0b1b2c,#071321);
+}
+.time-box{
+  padding:20px 4px 17px;
+  border:1px solid #967039;
+  border-radius:17px;
+  background:#07111f;
+}
+.number{
+  display:block;
+  color:#f0d286;
+  font-size:clamp(27px,7vw,46px);
+  font-weight:bold;
+  line-height:1;
+}
+.label{
+  display:block;
+  margin-top:10px;
+  color:#a99b82;
+  font:10px Arial,sans-serif;
+  letter-spacing:.15em;
+}
+.date-card{
+  margin-top:36px;
+  padding:25px 18px;
+  border:1px solid #75562d;
+  border-radius:22px;
+  background:#091522;
+}
+.date{
+  color:#f0d286;
+  font-size:26px;
+  letter-spacing:.07em;
+}
+.location{
+  margin-top:8px;
+  color:#c5b89e;
+  font:14px Arial,sans-serif;
+}
+.btn{
+  display:block;
+  width:100%;
+  margin-top:18px;
+  padding:16px;
+  border-radius:14px;
+  border:1px solid #c59647;
+  text-decoration:none;
+  font:bold 13px Arial,sans-serif;
+  letter-spacing:.13em;
+  color:#07111f;
+  background:linear-gradient(135deg,#f2d18a,#b9812e);
+}
+.btn.alt{
+  color:#f2d18a;
+  background:transparent;
+}
+.music{
+  position:fixed;
+  right:18px;bottom:18px;
+  z-index:90;
+  width:55px;height:55px;
+  border-radius:50%;
+  border:1px solid #c59647;
+  background:#07111fee;
+  color:#f2d18a;
+  font-size:21px;
+  box-shadow:0 8px 30px #0009;
+}
+.music.playing{background:#c59647;color:#07111f}
+
+.gate{position:fixed;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  padding:22px;
+  background:
+    radial-gradient(circle at 50% 32%,#173451 0,#071321 48%,#030811 100%);
+  transition:opacity .55s ease,visibility .55s ease;
+}
+.gate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+body:has(#invitation:target) .gate{opacity:0;visibility:hidden;pointer-events:none}
+.gate-box{
+  width:min(460px,100%);
+  padding:46px 26px;
+  text-align:center;
+  border:1px solid #bd8c3b;
+  border-radius:28px;
+  background:#071321f7;
+  box-shadow:0 30px 100px #000d;
+}
+.gate-title{
+  margin:0 0 13px;
+  color:#e9c878;
+  font-size:clamp(34px,9vw,50px);
+  letter-spacing:.09em;
+}
+.gate-names{
+  font-size:21px;
+  letter-spacing:.13em;
+  margin-bottom:30px;
+}
+.enter{
+  display:inline-block;
+  border:1px solid #c59647;
+  border-radius:14px;
+  padding:17px 25px;
+  background:linear-gradient(135deg,#f2d18a,#b9812e);
+  color:#07111f;
+  font:bold 13px Arial,sans-serif;
+  letter-spacing:.14em;
+  cursor:pointer;
+  text-decoration:none;
+}
+.audio-note{
+  margin-top:15px;
+  color:#a99b82;
+  font:11px Arial,sans-serif;
+  line-height:1.5;
+}
+@media(max-width:520px){
+  .page{padding:0}
+  .card{border-radius:0;border-left:0;border-right:0}
+  .hero{min-height:500px}
+  .countdown{gap:6px;padding:8px}
+  .time-box{padding:18px 2px 15px}
+  .label{font-size:9px;letter-spacing:.1em}
+  .date{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- IMPORTANT: upload song.mp3 beside this index.html -->
+<audio id="bgMusic" preload="auto" loop playsinline>
+  <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Opening screen -->
+<div class="gate" id="gate" aria-label="Invitation opening screen">
+  <div class="gate-box">
+    <div class="kicker">A SPECIAL INVITATION</div>
+    <h2 class="gate-title">OUR<br>ENGAGEMENT</h2>
+    <div class="gate-names">ABDELRAHMAN <span class="amp">&amp;</span> NOHA</div>
+
+    <!-- Anchor fallback: opens the invitation even if JavaScript is unavailable. -->
+    <button class="enter" id="enterBtn" type="button">ENTER INVITATION ♪</button>
+
+    <div class="audio-note" id="audioNote">
+      Tap once to enter — your tap will also start the music.
+    </div>
+  </div>
+</div>
+
+<main class="page" id="invitation" tabindex="-1">
+<section class="card">
+
+<header class="hero">
+  <div class="ring"></div>
+  <div class="hero-content">
+    <div class="kicker">A SPECIAL INVITATION</div>
+    <h1>OUR<br>ENGAGEMENT</h1>
+    <div class="names">ABDELRAHMAN <span class="amp">&amp;</span> NOHA</div>
+    <div class="heart">♡</div>
+  </div>
+</header>
+
+<div class="content">
+
+<p class="message">
+  Two hearts, one beautiful beginning,<br>
+  and a lifetime of memories waiting to be made.
+</p>
+
+<div class="divider">✦</div>
+
+<div class="section-title">COUNTDOWN TO OUR SPECIAL DAY</div>
+
+<div class="countdown">
+  <div class="time-box"><span class="number" id="days">00</span><span class="label">DAYS</span></div>
+  <div class="time-box"><span class="number" id="hours">00</span><span class="label">HOURS</span></div>
+  <div class="time-box"><span class="number" id="minutes">00</span><span class="label">MINUTES</span></div>
+  <div class="time-box"><span class="number" id="seconds">00</span><span class="label">SECONDS</span></div>
+</div>
+
+<div class="date-card">
+  <div class="section-title">THE CELEBRATION</div>
+  <div class="date">20 August 2026 · 8:00 PM</div>
+  <div class="location">Cairo, Egypt</div>
+
+  <a class="btn" href="https://maps.app.goo.gl/wVL5unFtUQudREdu6" target="_blank" rel="noopener">
+    OPEN LOCATION
+  </a>
+
+  <a class="btn alt" href="https://wa.me/201152542927" target="_blank" rel="noopener">
+    CONTACT ON WHATSAPP
+  </a>
+</div>
+
+</div>
+</section>
+</main>
+
+<button class="music" id="musicBtn" type="button" aria-label="Toggle music">♫</button>
+
+<script>
+(function(){
+
+  // ===== COUNTDOWN =====
+  // 20 August 2026, 8:00 PM (visitor's local time)
+  var target = new Date(2026, 7, 20, 20, 0, 0);
+
+  function pad(n){
+    return String(Math.max(0, Math.floor(n))).padStart(2,"0");
+  }
+
+  function updateCountdown(){
+    var diff = target.getTime() - Date.now();
+
+    if(diff <= 0){
+      document.getElementById("days").textContent="00";
+      document.getElementById("hours").textContent="00";
+      document.getElementById("minutes").textContent="00";
+      document.getElementById("seconds").textContent="00";
+      return;
+    }
+
+    var total = Math.floor(diff/1000);
+    var days = Math.floor(total/86400);
+    var hours = Math.floor((total%86400)/3600);
+    var minutes = Math.floor((total%3600)/60);
+    var seconds = total%60;
+
+    document.getElementById("days").textContent=pad(days);
+    document.getElementById("hours").textContent=pad(hours);
+    document.getElementById("minutes").textContent=pad(minutes);
+    document.getElementById("seconds").textContent=pad(seconds);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown,1000);
+
+  // ===== MUSIC / OPENING =====
+  var music = document.getElementById("bgMusic");
+  var enter = document.getElementById("enterBtn");
+  var gate = document.getElementById("gate");
+  var musicBtn = document.getElementById("musicBtn");
+  var note = document.getElementById("audioNote");
+
+  function showPlaying(){
+    musicBtn.classList.add("playing");
+    musicBtn.textContent="❚❚";
+    if(note) note.textContent="Music is playing ♫";
+  }
+
+  function showPaused(){
+    musicBtn.classList.remove("playing");
+    musicBtn.textContent="♫";
+  }
+
+  function playMusic(){
+    music.volume=0.75;
+    var p=music.play();
+    if(p && p.then){
+      p.then(showPlaying).catch(function(){
+        showPaused();
+        if(note) note.textContent="Invitation opened. Tap the ♫ button to start the music.";
+      });
+    }
+  }
+
+  // The invitation is already underneath the overlay.
+  // Clicking this button only hides the overlay.
+  enter.addEventListener("click", function(){
+    gate.style.display="none";
+    document.body.style.overflow="auto";
+    playMusic();
+  });
+
+  musicBtn.addEventListener("click", function(){
+    if(music.paused){
+      playMusic();
+    }else{
+      music.pause();
+      showPaused();
+    }
+  });
+
+  music.addEventListener("error", function(){
+    if(note) note.textContent="Music file not found. Upload song.mp3 beside index.html.";
+  });
+
+})();
+</script>
+
+</body>
+</html>
